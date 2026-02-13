@@ -3,7 +3,7 @@ const server = Bun.serve({
   fetch(req, server) {
     const url = new URL(req.url);
     
-    // Try to upgrade to WebSocket
+    // Try to upgrade to WebSocket and get the username from the cookies
     const cookies = req.headers.get("cookie");
     const username = getUsernameFromCookies(cookies);
     const success = server.upgrade(req, { data: { username } });
